@@ -61,6 +61,7 @@ export default function Home() {
   // Change request form
   const [changeDescription, setChangeDescription] = useState('');
   const [changeHours, setChangeHours] = useState('');
+  const [changeRate, setChangeRate] = useState('');
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -116,18 +117,19 @@ export default function Home() {
   const handleAddChange = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const hourlyRate = project.agreedPrice / project.agreedHours;
+    const defaultRate = project.agreedPrice / project.agreedHours;
     const newChange: ChangeRequest = {
       id: Date.now().toString(),
       description: changeDescription,
       hours: parseFloat(changeHours),
-      rate: hourlyRate,
+      rate: changeRate ? parseFloat(changeRate) : defaultRate,
       date: new Date().toISOString().split('T')[0],
     };
 
     setChanges([...changes, newChange]);
     setChangeDescription('');
     setChangeHours('');
+    setChangeRate('');
   };
 
   const handleDeleteChange = (id: string) => {
@@ -268,14 +270,14 @@ export default function Home() {
 
   return (
     <Paywall appName="scope-guard" bookingUrl="https://cal.com/honeyb/30min" stripeLink="https://buy.stripe.com/3cI9ASboO2dH1TS6Ir5AQ00">
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gray-950">
       {/* Top bar */}
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-10 shadow-sm">
+      <header className="border-b border-gray-800 bg-gray-900 sticky top-0 z-10 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <h1 className="text-xl font-bold text-gray-900">Scope Guard</h1>
-              <div className="hidden sm:block text-sm text-gray-600">
+              <h1 className="text-xl font-bold text-white">Scope Guard</h1>
+              <div className="hidden sm:block text-sm text-gray-400">
                 Track scope creep. Generate change orders. Stop losing money.
               </div>
             </div>
@@ -288,13 +290,13 @@ export default function Home() {
               </button>
               <button
                 onClick={handleStartFresh}
-                className="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-lg border border-gray-300 transition-colors"
+                className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-medium rounded-lg border border-gray-700 transition-colors"
               >
                 Start Fresh
               </button>
             </div>
           </div>
-          <div className="sm:hidden mt-2 text-xs text-gray-600">
+          <div className="sm:hidden mt-2 text-xs text-gray-400">
             Track scope creep. Generate change orders.
           </div>
         </div>
@@ -302,30 +304,30 @@ export default function Home() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {isDemo && (
-          <div className="mb-4 px-4 py-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm text-indigo-800">
+          <div className="mb-4 px-4 py-3 bg-indigo-900/30 border border-indigo-700/50 rounded-lg text-sm text-indigo-300">
             <strong>👋 Demo mode:</strong> This is pre-loaded data so you can see how it works. Click &quot;Start Fresh&quot; to use your own project.
           </div>
         )}
 
         {/* Stats row - Above the fold */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
-            <div className="text-sm text-gray-600 mb-1">Original Budget</div>
-            <div className="text-3xl font-bold text-gray-900">
+          <div className="bg-gray-900 rounded-lg p-5 border border-gray-800">
+            <div className="text-sm text-gray-400 mb-1">Original Budget</div>
+            <div className="text-3xl font-bold text-white">
               ${totals.originalPrice.toLocaleString()}
             </div>
           </div>
           
-          <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
-            <div className="text-sm text-gray-600 mb-1">Scope Creep Total</div>
-            <div className="text-3xl font-bold text-orange-600">
+          <div className="bg-gray-900 rounded-lg p-5 border border-gray-800">
+            <div className="text-sm text-gray-400 mb-1">Scope Creep Total</div>
+            <div className="text-3xl font-bold text-orange-500">
               ${totals.totalChangeCost.toLocaleString()}
             </div>
           </div>
           
-          <div className="bg-indigo-50 rounded-lg p-5 border border-indigo-200 relative">
-            <div className="text-sm text-indigo-700 mb-1">New Total</div>
-            <div className="text-3xl font-bold text-indigo-600">
+          <div className="bg-gray-900 rounded-lg p-5 border border-gray-800 relative">
+            <div className="text-sm text-gray-400 mb-1">New Total</div>
+            <div className="text-3xl font-bold text-indigo-400">
               ${totals.totalPrice.toLocaleString()}
             </div>
             {totals.percentageOver > 0 && (
@@ -337,30 +339,30 @@ export default function Home() {
         </div>
 
         {/* Project info */}
-        <div className="bg-gray-50 rounded-lg p-5 border border-gray-200 mb-6">
+        <div className="bg-gray-900 rounded-lg p-5 border border-gray-800 mb-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div>
-              <div className="text-gray-600">Client</div>
-              <div className="font-semibold text-gray-900">{project.clientName}</div>
+              <div className="text-gray-400">Client</div>
+              <div className="font-semibold text-white">{project.clientName}</div>
             </div>
             <div>
-              <div className="text-gray-600">Project</div>
-              <div className="font-semibold text-gray-900">{project.projectName}</div>
+              <div className="text-gray-400">Project</div>
+              <div className="font-semibold text-white">{project.projectName}</div>
             </div>
             <div className="sm:col-span-2">
-              <div className="text-gray-600 mb-1">Original Scope</div>
-              <div className="text-gray-900">{project.scopeDescription}</div>
+              <div className="text-gray-400 mb-1">Original Scope</div>
+              <div className="text-gray-300">{project.scopeDescription}</div>
             </div>
             <div>
-              <div className="text-gray-600">Rate</div>
-              <div className="font-semibold text-gray-900">${hourlyRate.toFixed(2)}/hour</div>
+              <div className="text-gray-400">Rate</div>
+              <div className="font-semibold text-white">${hourlyRate.toFixed(2)}/hour</div>
             </div>
           </div>
         </div>
 
         {/* Change request form - Always visible */}
-        <div className="bg-white rounded-lg p-5 border border-gray-200 mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Add Change Request</h2>
+        <div className="bg-gray-900 rounded-lg p-5 border border-gray-800 mb-6">
+          <h2 className="text-lg font-semibold text-white mb-4">Add Change Request</h2>
           <form onSubmit={handleAddChange}>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div className="sm:col-span-6">
@@ -368,7 +370,7 @@ export default function Home() {
                   type="text"
                   value={changeDescription}
                   onChange={(e) => setChangeDescription(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm"
+                  className="w-full px-3 py-2 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm text-white bg-gray-800 placeholder-gray-500"
                   placeholder="Description (e.g., Add contact form)"
                   required
                 />
@@ -380,17 +382,20 @@ export default function Home() {
                   min="0"
                   value={changeHours}
                   onChange={(e) => setChangeHours(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm"
+                  className="w-full px-3 py-2 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm text-white bg-gray-800 placeholder-gray-500"
                   placeholder="Hours"
                   required
                 />
               </div>
               <div className="sm:col-span-2">
                 <input
-                  type="text"
-                  value={`$${hourlyRate.toFixed(2)}/hr`}
-                  className="w-full px-3 py-2 border border-gray-200 bg-gray-50 rounded-lg outline-none text-sm text-gray-600"
-                  disabled
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={changeRate}
+                  onChange={(e) => setChangeRate(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm text-white bg-gray-800 placeholder-gray-500"
+                  placeholder="$/hr"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -407,36 +412,36 @@ export default function Home() {
 
         {/* Change log */}
         {changes.length > 0 && (
-          <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-            <div className="px-5 py-4 border-b border-gray-200 bg-gray-50">
-              <h2 className="text-lg font-semibold text-gray-900">Change Log</h2>
+          <div className="bg-gray-900 rounded-lg border border-gray-800 overflow-hidden">
+            <div className="px-5 py-4 border-b border-gray-800 bg-gray-900">
+              <h2 className="text-lg font-semibold text-white">Change Log</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50 border-b border-gray-200">
+                <thead className="bg-gray-900 border-b border-gray-800">
                   <tr>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Date
                     </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Description
                     </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Hours
                     </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Rate
                     </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Cost
                     </th>
-                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                    <th className="px-5 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       Running Total
                     </th>
                     <th className="px-5 py-3"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-gray-800">
                   {changes.map((change, index) => {
                     const cost = change.hours * change.rate;
                     const runningTotal = changes
@@ -444,29 +449,29 @@ export default function Home() {
                       .reduce((sum, c) => sum + (c.hours * c.rate), 0);
                     
                     return (
-                      <tr key={change.id} className="hover:bg-gray-50 transition-colors">
-                        <td className="px-5 py-4 text-sm text-gray-900 whitespace-nowrap">
+                      <tr key={change.id} className="hover:bg-gray-800/50 transition-colors">
+                        <td className="px-5 py-4 text-sm text-gray-300 whitespace-nowrap">
                           {change.date}
                         </td>
-                        <td className="px-5 py-4 text-sm text-gray-900">
+                        <td className="px-5 py-4 text-sm text-gray-300">
                           {change.description}
                         </td>
-                        <td className="px-5 py-4 text-sm text-gray-900 whitespace-nowrap">
+                        <td className="px-5 py-4 text-sm text-gray-300 whitespace-nowrap">
                           {change.hours}
                         </td>
-                        <td className="px-5 py-4 text-sm text-gray-900 whitespace-nowrap">
+                        <td className="px-5 py-4 text-sm text-gray-300 whitespace-nowrap">
                           ${change.rate.toFixed(2)}
                         </td>
-                        <td className="px-5 py-4 text-sm font-semibold text-gray-900 whitespace-nowrap">
+                        <td className="px-5 py-4 text-sm font-semibold text-white whitespace-nowrap">
                           ${cost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </td>
-                        <td className="px-5 py-4 text-sm font-semibold text-indigo-600 whitespace-nowrap">
+                        <td className="px-5 py-4 text-sm font-semibold text-indigo-400 whitespace-nowrap">
                           ${runningTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </td>
                         <td className="px-5 py-4 text-sm text-right">
                           <button
                             onClick={() => handleDeleteChange(change.id)}
-                            className="text-gray-400 hover:text-red-600 transition-colors"
+                            className="text-gray-500 hover:text-red-400 transition-colors"
                             title="Delete"
                           >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -486,8 +491,8 @@ export default function Home() {
 
       {/* Tip Section */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-12">
-        <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-6 text-center">
-          <p className="text-gray-700 text-sm mb-1">Scope Guard saved you from scope creep?</p>
+        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 text-center">
+          <p className="text-gray-300 text-sm mb-1">Scope Guard saved you from scope creep?</p>
           <p className="text-gray-500 text-xs mb-4">This tool is free forever. Tips keep it alive.</p>
           <a
             href="https://paypal.me/cellocordova"
@@ -504,12 +509,12 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 mt-8 py-6 bg-gray-50">
+      <footer className="border-t border-gray-800 mt-8 py-6 bg-gray-900">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-gray-500">
           Free forever. No signup. No tracking. Built for freelancers.
         </div>
         <div className="text-center py-4">
-          <a href="https://cal.com/honeyb/30min" target="_blank" rel="noopener noreferrer" className="text-gray-500 text-sm hover:text-gray-700 transition-colors">
+          <a href="https://cal.com/honeyb/30min" target="_blank" rel="noopener noreferrer" className="text-gray-500 text-sm hover:text-gray-300 transition-colors">
             Need something more custom? Book a free call →
           </a>
         </div>
