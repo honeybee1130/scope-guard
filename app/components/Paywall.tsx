@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 
 const TRIAL_HOURS = 24;
 const PRICE = '$10';
-const STRIPE_LINK = 'https://buy.stripe.com/PLACEHOLDER'; // Replace per app
+const STRIPE_LINK = 'https://buy.stripe.com/3cI9ASboO2dH1TS6Ir5AQ00'; // Replace per app
 
 interface PaywallProps {
   appName: string;

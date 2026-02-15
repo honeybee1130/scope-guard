@@ -267,7 +267,7 @@ export default function Home() {
   const hourlyRate = project.agreedPrice / project.agreedHours;
 
   return (
-    <Paywall appName="scope-guard" bookingUrl="https://cal.com/honeyb" stripeLink="https://buy.stripe.com/PLACEHOLDER">
+    <Paywall appName="scope-guard" bookingUrl="https://cal.com/honeyb/30min" stripeLink="https://buy.stripe.com/3cI9ASboO2dH1TS6Ir5AQ00">
     <div className="min-h-screen bg-white">
       {/* Top bar */}
       <header className="border-b border-gray-200 bg-white sticky top-0 z-10 shadow-sm">
@@ -509,7 +509,7 @@ export default function Home() {
           Free forever. No signup. No tracking. Built for freelancers.
         </div>
         <div className="text-center py-4">
-          <a href="https://cal.com/honeyb" target="_blank" rel="noopener noreferrer" className="text-gray-500 text-sm hover:text-gray-700 transition-colors">
+          <a href="https://cal.com/honeyb/30min" target="_blank" rel="noopener noreferrer" className="text-gray-500 text-sm hover:text-gray-700 transition-colors">
             Need something more custom? Book a free call →
           </a>
         </div>
